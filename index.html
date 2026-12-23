@@ -1,0 +1,115 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rafael Paisagismo — Amostra</title><meta name="theme-color" content="#065f2e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#04150a;color:#ecfdf5;padding-bottom:92px}
+.hero{position:relative;background:linear-gradient(160deg,#052e16,#065f2e 55%,#16a34a);padding:18px 18px 26px;border-radius:0 0 28px 28px;overflow:hidden}
+.hero:before{content:"🌿🍃🌱";position:absolute;right:8px;top:44px;font-size:34px;opacity:.35;letter-spacing:8px}
+.badge{display:inline-block;background:#facc15;color:#052e16;font-weight:900;padding:7px 12px;border-radius:999px;font-size:13px}
+.cover{width:100%;height:300px;object-fit:cover;object-position:top;border-radius:22px;margin-top:14px;border:3px solid #a3e635;box-shadow:0 18px 40px #0008}
+h1{font-size:38px;line-height:1;margin:16px 0 6px}h1 span{color:#a3e635}.sub{font-size:17px;opacity:.95}
+.btn{display:block;text-align:center;background:#22c55e;color:#052e16;font-weight:900;font-size:18px;padding:16px;border-radius:16px;text-decoration:none;margin:14px 0;border:0;width:100%;cursor:pointer}
+.btn.alt{background:#facc15}.btn.ghost{background:#ffffff1c;color:#fff;border:1px solid #ffffff55}
+main{padding:18px;max-width:760px;margin:auto}section{display:none}section.on{display:block}
+h2{font-size:26px;margin:6px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:linear-gradient(160deg,#0b3d1e,#062b15);border:1px solid #22c55e55;border-radius:18px;padding:16px;cursor:pointer}
+.card .ic{font-size:34px}.card b{display:block;font-size:17px;margin:8px 0 4px}.card p{margin:0;opacity:.85;font-size:14px}.hint{color:#a3e635;font-size:13px;font-weight:700}
+.banner{background:#facc15;color:#052e16;border-radius:18px;padding:16px;font-weight:800;margin:14px 0}
+label{display:block;font-weight:800;margin:14px 0 6px}input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #22c55e66;background:#062b15;color:#fff;font-size:16px}
+.preview{white-space:pre-wrap;background:#fff;color:#052e16;border-radius:16px;padding:16px;margin-top:14px;display:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:#03140aeF;backdrop-filter:blur(10px);display:flex;z-index:9;border-top:1px solid #22c55e44}
+nav button{flex:1;background:none;border:0;color:#bbf7d0;padding:10px 2px 14px;font-size:12px;font-weight:800;cursor:pointer}nav button span{display:block;font-size:22px}nav button.on{color:#facc15}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:flex-end;z-index:20}.modal.on{display:flex}.sheet{background:#062b15;width:100%;max-width:760px;margin:auto;border-radius:24px 24px 0 0;padding:22px;max-height:88vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{background:#0b3d1e;border-radius:16px;padding:16px}.kpi b{font-size:24px;color:#a3e635;display:block}
+.small{opacity:.8;font-size:13px}.perfil{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #facc15}
+</style></head><body>
+<header class="hero"><span class="badge">🌿 Amostra para aprovação</span>
+<img class="cover" src="assets/rafael.jpg" alt="Rafael Paisagismo">
+<h1>Rafael <span>Paisagismo</span></h1>
+<div class="sub">Seu terreno limpo e bem cuidado! Qualidade, agilidade e confiança em cada serviço — São Manuel e região.</div>
+<button class="btn alt" id="install">📲 Instalar amostra</button>
+<a class="btn" href="https://wa.me/5514997419101" target="_blank">💬 WhatsApp (14) 99741-9101</a>
+</header>
+<main>
+<section id="inicio" class="on"><h2>🌱 Nossos serviços</h2><div class="grid" id="servicos"></div>
+<div class="banner">📅 Manutenção mensal disponível! Seu espaço sempre impecável.</div>
+<div class="card"><div class="ic">💳</div><b>Pagamento facilitado</b><p>Aceitamos cartão de crédito e débito.</p></div>
+<button class="btn" onclick="go('orcamento')">📋 Pedir orçamento</button></section>
+
+<section id="orcamento"><h2>📋 Pedir orçamento</h2>
+<p class="small">Amostra: ao enviar, você só vê como o pedido chegaria organizado no WhatsApp do Rafael. Nada é enviado nem salvo nesta amostra.</p>
+<label>Seu nome</label><input id="f-nome" placeholder="Nome">
+<label>Seu WhatsApp</label><input id="f-zap" placeholder="(14) 9....">
+<label>Serviço</label><select id="f-serv"></select>
+<label>Endereço / bairro / cidade</label><input id="f-end" placeholder="Onde é o serviço?">
+<label>Tamanho aproximado / detalhes</label><textarea id="f-obs" rows="3" placeholder="Ex.: terreno grande, mato alto, piscina..."></textarea>
+<label>Quando você precisa?</label><input id="f-quando" placeholder="Ex.: esta semana">
+<button class="btn" onclick="previa()">👀 Ver como chega no WhatsApp</button>
+<div class="preview" id="preview"></div></section>
+
+<section id="como"><h2>✅ Como funciona</h2>
+<div class="card"><b>1. Você pede o orçamento</b><p>Escolhe o serviço e conta onde é e o tamanho do espaço.</p></div><br>
+<div class="card"><b>2. O Rafael avalia</b><p>Ele confere o serviço e combina tudo com você pelo WhatsApp.</p></div><br>
+<div class="card"><b>3. Serviço feito com capricho</b><p>Agilidade, capricho e confiança — seu espaço limpo, bonito e bem cuidado.</p></div><br>
+<div class="card"><b>4. Manutenção mensal</b><p>Quer sempre impecável? Tem plano de manutenção mensal disponível.</p></div>
+<button class="btn" onclick="go('orcamento')">📋 Pedir orçamento</button></section>
+
+<section id="contato"><h2>📞 Contato</h2>
+<img class="perfil" src="assets/rafael-perfil.jpg" alt="Rafael">
+<div class="card" style="margin-top:14px"><b>Rafael Paisagismo</b><p>📍 São Manuel e região<br>💬 WhatsApp: (14) 99741-9101<br>💳 Cartão de crédito e débito<br>📅 Manutenção mensal disponível</p></div>
+<a class="btn" href="https://wa.me/5514997419101" target="_blank">💬 Falar no WhatsApp</a></section>
+
+<section id="admin"><h2>🔐 Administração</h2>
+<div id="pinbox"><p class="small">Área do Rafael (amostra). PIN para testar: <b>1234</b></p>
+<label>PIN</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="••••">
+<button class="btn" onclick="entrar()">Entrar</button><p id="pinerr" style="color:#fca5a5"></p></div>
+<div id="painel" style="display:none">
+<div class="banner">Amostra de demonstração — os dados abaixo são exemplos e não ficam salvos.</div>
+<h2>📊 Resumo</h2><div class="kpis">
+<div class="kpi"><b>12</b>Clientes no mês</div><div class="kpi"><b>8</b>Serviços agendados</div>
+<div class="kpi"><b>R$ 3.450</b>Recebido no mês</div><div class="kpi"><b>5</b>Manutenções mensais</div></div>
+<h2 style="margin-top:24px">👥 Clientes</h2><table><tr><th>Cliente</th><th>Serviço</th><th>Bairro</th></tr>
+<tr><td>Exemplo — Dona Maria</td><td>Poda de grama</td><td>Centro</td></tr><tr><td>Exemplo — Seu José</td><td>Limpeza de terreno</td><td>Jardim</td></tr><tr><td>Exemplo — Chácara Boa Vista</td><td>Manutenção mensal</td><td>Zona rural</td></tr></table>
+<h2 style="margin-top:24px">🗓️ Agenda</h2><table><tr><th>Dia</th><th>Serviço</th><th>Cliente</th></tr>
+<tr><td>Seg 08h</td><td>Manutenção de grama</td><td>Dona Maria</td></tr><tr><td>Qua 09h</td><td>Limpeza de piscina</td><td>Seu José</td></tr><tr><td>Sex 08h</td><td>Limpeza de chácara</td><td>Boa Vista</td></tr></table>
+<h2 style="margin-top:24px">💰 Financeiro</h2><table><tr><th>Descrição</th><th>Valor</th></tr>
+<tr><td>Entradas do mês (exemplo)</td><td>R$ 3.450</td></tr><tr><td>Combustível e material</td><td>- R$ 620</td></tr><tr><td><b>Saldo</b></td><td><b>R$ 2.830</b></td></tr></table>
+<h2 style="margin-top:24px">🧰 Estoque / Equipamentos</h2><table><tr><th>Item</th><th>Situação</th></tr>
+<tr><td>Roçadeira</td><td>✅ Funcionando</td></tr><tr><td>Produtos piscina</td><td>⚠️ Repor</td></tr><tr><td>Produto controle de pragas</td><td>✅ Em estoque</td></tr></table>
+<h2 style="margin-top:24px">📈 Relatórios</h2><div class="card"><p>Serviço mais pedido: manutenção e poda de grama. Clientes de manutenção mensal garantem renda todo mês. (Exemplo da amostra)</p></div>
+</div></section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target==this)fechar()"><div class="sheet">
+<div style="font-size:44px" id="m-ic"></div><h2 id="m-t"></h2><p id="m-p"></p>
+<button class="btn" onclick="pedirAtual()">📋 Pedir orçamento deste serviço</button>
+<button class="btn ghost" onclick="fechar()">← Voltar</button></div></div>
+
+<nav>
+<button class="on" data-s="inicio" onclick="go('inicio')"><span>🏠</span>Início</button>
+<button data-s="orcamento" onclick="go('orcamento')"><span>📋</span>Orçamento</button>
+<button data-s="como" onclick="go('como')"><span>✅</span>Como funciona</button>
+<button data-s="contato" onclick="go('contato')"><span>📞</span>Contato</button>
+<button data-s="admin" onclick="go('admin')"><span>🔐</span>Administração</button>
+</nav>
+<script>
+const SERV=[
+["🌿","Manutenção e poda de grama","Grama sempre aparada, bonita e bem cuidada."],
+["🧹","Limpeza de terrenos e quintais","Terreno limpo, sem mato e sem sujeira acumulada."],
+["🌳","Jardinagem e paisagismo","Seu jardim bonito, organizado e valorizado."],
+["🏡","Limpeza de chácaras e áreas rurais","Chácara limpa e pronta pra aproveitar."],
+["💧","Limpeza de caixa d'água","Caixa d'água limpa, água segura pra família."],
+["🏊","Limpeza de piscinas","Piscina limpa e pronta pra usar."],
+["🐜","Controle de pragas e insetos","Proteção contra pragas e insetos no seu espaço."],
+["📅","Manutenção mensal","Seu espaço sempre impecável, todo mês."]];
+let atual="";
+document.getElementById('servicos').innerHTML=SERV.map((s,i)=>`<div class="card" onclick="abrir(${i})"><div class="ic">${s[0]}</div><b>${s[1]}</b><p>${s[2]}</p><span class="hint">Toque para ver 🌿</span></div>`).join('');
+document.getElementById('f-serv').innerHTML=SERV.map(s=>`<option>${s[1]}</option>`).join('');
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));window.scrollTo(0,0)}
+function abrir(i){atual=SERV[i][1];document.getElementById('m-ic').textContent=SERV[i][0];document.getElementById('m-t').textContent=SERV[i][1];document.getElementById('m-p').textContent=SERV[i][2]+" Peça um orçamento pelo aplicativo e o pedido chega organizado no WhatsApp do Rafael. Aceita cartão de crédito e débito. São Manuel e região.";document.getElementById('modal').classList.add('on')}
+function fechar(){document.getElementById('modal').classList.remove('on')}
+function pedirAtual(){fechar();document.getElementById('f-serv').value=atual;go('orcamento')}
+function previa(){const v=id=>document.getElementById(id).value.trim();const p=document.getElementById('preview');p.style.display='block';p.textContent=`🌿 NOVO PEDIDO DE ORÇAMENTO — Rafael Paisagismo\n\n👤 Nome: ${v('f-nome')||'-'}\n💬 WhatsApp: ${v('f-zap')||'-'}\n🛠️ Serviço: ${v('f-serv')}\n📍 Endereço: ${v('f-end')||'-'}\n📝 Detalhes: ${v('f-obs')||'-'}\n📅 Quando: ${v('f-quando')||'-'}\n\n(Amostra: nada foi enviado. Na versão final, este pedido cai direto no WhatsApp (14) 99741-9101.)`}
+function entrar(){if(document.getElementById('pin').value==='1234'){document.getElementById('pinbox').style.display='none';document.getElementById('painel').style.display='block'}else{document.getElementById('pinerr').textContent='PIN errado. Na amostra é 1234.'}}
+let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt()}else{alert('Para instalar a amostra: toque nos 3 pontinhos do navegador e em "Instalar aplicativo" / "Adicionar à tela inicial".')}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
