@@ -110,6 +110,6 @@ function pedirAtual(){fechar();document.getElementById('f-serv').value=atual;go(
 function previa(){const v=id=>document.getElementById(id).value.trim();const p=document.getElementById('preview');p.style.display='block';p.textContent=`🌿 NOVO PEDIDO DE ORÇAMENTO — Rafael Paisagismo\n\n👤 Nome: ${v('f-nome')||'-'}\n💬 WhatsApp: ${v('f-zap')||'-'}\n🛠️ Serviço: ${v('f-serv')}\n📍 Endereço: ${v('f-end')||'-'}\n📝 Detalhes: ${v('f-obs')||'-'}\n📅 Quando: ${v('f-quando')||'-'}\n\n(Amostra: nada foi enviado. Na versão final, este pedido cai direto no WhatsApp (14) 99741-9101.)`}
 function entrar(){if(document.getElementById('pin').value==='1234'){document.getElementById('pinbox').style.display='none';document.getElementById('painel').style.display='block'}else{document.getElementById('pinerr').textContent='PIN errado. Na amostra é 1234.'}}
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
-document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt()}else{alert('Para instalar a amostra: toque nos 3 pontinhos do navegador e em "Instalar aplicativo" / "Adicionar à tela inicial".')}};
+document.getElementById('install').onclick=async()=>{if(deferred){deferred.prompt()}else{alert('Para instalar a amostra: toque nos 3 pontinhos do navegador e em "Adicionar à tela inicial".')}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
